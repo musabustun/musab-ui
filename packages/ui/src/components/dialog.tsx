@@ -15,14 +15,6 @@ const FADE_OUT = "data-[state=closed]:animate-[ds-fade-out_150ms_ease-out]"
 const POP_IN = "data-[state=open]:animate-[ds-pop-in_200ms_ease-out]"
 const POP_OUT = "data-[state=closed]:animate-[ds-pop-out_150ms_ease-out]"
 
-// Keyframes live next to the component so it stays dependency-free.
-const KEYFRAMES = `
-@keyframes ds-fade-in { from { opacity: 0 } to { opacity: 1 } }
-@keyframes ds-fade-out { from { opacity: 1 } to { opacity: 0 } }
-@keyframes ds-pop-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.96) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
-@keyframes ds-pop-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1) } to { opacity: 0; transform: translate(-50%, -50%) scale(0.96) } }
-@media (prefers-reduced-motion: reduce) { [data-slot="dialog-overlay"], [data-slot="dialog-content"] { animation: none !important } }
-`
 
 export function DialogOverlay({
   className,
@@ -52,7 +44,6 @@ export function DialogContent({
 }: ComponentProps<typeof DialogPrimitive.Content>) {
   return (
     <DialogPortal>
-      <style>{KEYFRAMES}</style>
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"

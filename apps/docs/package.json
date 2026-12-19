@@ -4,14 +4,17 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/build-registry.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/build-registry.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build -o dist/storybook",
-    "build:all": "vite build && storybook build -o dist/storybook",
-    "typecheck": "tsc -b"
+    "build:all": "node scripts/build-registry.mjs && vite build && storybook build -o dist/storybook",
+    "typecheck": "tsc -b",
+    "registry": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "@musabustun/tokens": "*",

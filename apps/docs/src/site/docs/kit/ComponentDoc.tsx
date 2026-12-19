@@ -3,6 +3,7 @@ import { registry } from "../../registry"
 import { CodeBlock } from "./CodeBlock"
 import { DocHeader } from "./DocHeader"
 import { PropsTable, type PropRow } from "./PropsTable"
+import { InstallTabs, toPackageImports } from "./InstallTabs"
 import { H2, H3, InlineCode, P, Ul } from "./prose"
 
 export interface ApiSection {
@@ -40,7 +41,6 @@ export interface ComponentDocProps {
 export function ComponentDoc(props: ComponentDocProps) {
   const entry = registry.find((e) => e.slug === props.slug)
   if (!entry) throw new Error(`ComponentDoc: "${props.slug}" is not in the registry`)
-  const install = `npm install ${props.dependencies.join(" ")}`
 
   return (
     <>
@@ -48,19 +48,18 @@ export function ComponentDoc(props: ComponentDocProps) {
       {props.hero}
 
       <H2>Kurulum</H2>
-      <P>Paketleri kur, sonra dosyayı kopyala. Kod artık senin.</P>
-      <CodeBlock lang="bash" code={install} />
-      <P>
-        <InlineCode>{props.fileName}</InlineCode> dosyasını <InlineCode>src/components/ui/</InlineCode> klasörüne kopyala.
-        {props.requires && props.requires.length > 0 && (
-          <> Şu dosyalar da gerekli: {props.requires.map((r, i) => <span key={r}>{i > 0 && ", "}<InlineCode>{r}</InlineCode></span>)}.</>
-        )}{" "}
-        <InlineCode>cn</InlineCode> yardımcısı için <InlineCode>src/lib/cn.ts</InlineCode> dosyası gerekir.
-      </P>
-      <CodeBlock code={props.source} filename={`src/components/ui/${props.fileName}`} />
+      <InstallTabs
+        slug={props.slug}
+        title={entry.title}
+        usage={props.usage}
+        dependencies={props.dependencies}
+        requires={props.requires}
+        source={props.source}
+        fileName={props.fileName}
+      />
 
       <H2>Kullanım</H2>
-      <CodeBlock code={props.usage} />
+      <CodeBlock code={toPackageImports(props.usage)} />
 
       <H2>Örnekler</H2>
       {props.examples}

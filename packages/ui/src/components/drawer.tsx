@@ -5,7 +5,6 @@ import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva } from "class-variance-authority"
 import { cn } from "../lib/cn"
 import { Button } from "./button"
-import { OverlayMotionStyles } from "./_overlay-motion"
 
 export const Drawer = DialogPrimitive.Root
 export const DrawerTrigger = DialogPrimitive.Trigger
@@ -44,7 +43,6 @@ export function DrawerContent({
 }: ComponentProps<typeof DialogPrimitive.Content> & { side?: DrawerSide }) {
   return (
     <DialogPrimitive.Portal>
-      <OverlayMotionStyles />
       <DialogPrimitive.Overlay
         data-slot="drawer-overlay"
         className="ds-sheet-overlay fixed inset-0 z-50 bg-overlay backdrop-blur-sm"

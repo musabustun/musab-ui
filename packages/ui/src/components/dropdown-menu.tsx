@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react"
 import * as MenuPrimitive from "@radix-ui/react-dropdown-menu"
 import { cn } from "../lib/cn"
-import { OVERLAY_CLASS, OverlayMotionStyles } from "./_overlay-motion"
+import { OVERLAY_CLASS } from "./_overlay-motion"
 
 export const DropdownMenu = MenuPrimitive.Root
 export const DropdownMenuTrigger = MenuPrimitive.Trigger
@@ -21,6 +21,10 @@ export const menuItemClass = cn(
   "relative flex h-9 cursor-default items-center gap-2 rounded-sm px-2 text-sm outline-none select-none",
   "data-[highlighted]:bg-surface-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
   "data-[variant=danger]:text-danger data-[variant=danger]:data-[highlighted]:bg-danger-soft",
+  // Danger items bleed to the panel edges (the panel clips them to its radius);
+  // as the last item they also fill the bottom padding, so the red strip reaches the edge.
+  "data-[variant=danger]:-mx-1.5 data-[variant=danger]:rounded-none data-[variant=danger]:px-3.5",
+  "data-[variant=danger]:last:-mb-1.5 data-[variant=danger]:last:h-[2.625rem] data-[variant=danger]:last:pb-1.5",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 )
 
@@ -61,9 +65,7 @@ export function DropdownMenuContent({
   ...props
 }: ComponentProps<typeof MenuPrimitive.Content>) {
   return (
-    <>
-      <OverlayMotionStyles />
-      <MenuPrimitive.Portal>
+          <MenuPrimitive.Portal>
       <MenuPrimitive.Content
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
@@ -71,7 +73,6 @@ export function DropdownMenuContent({
         {...props}
       />
     </MenuPrimitive.Portal>
-    </>
   )
 }
 
@@ -183,18 +184,20 @@ export function DropdownMenuSubTrigger({
 
 export function DropdownMenuSubContent({
   className,
+  sideOffset = 10,
+  alignOffset = -7,
   ...props
 }: ComponentProps<typeof MenuPrimitive.SubContent>) {
   return (
-    <>
-      <OverlayMotionStyles />
-      <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal>
       <MenuPrimitive.SubContent
         data-slot="dropdown-menu-sub-content"
-        className={cn(menuContentClass, className)}
+        sideOffset={sideOffset}
+        alignOffset={alignOffset}
+        // Nested panels sit above their parent menu so a flipped submenu is never covered.
+        className={cn(menuContentClass, "z-[60]", className)}
         {...props}
       />
     </MenuPrimitive.Portal>
-    </>
   )
 }

@@ -42,9 +42,9 @@ export type RegistrySection = "docs" | "components"
 export const registry: readonly RegistryEntry[] = [
   // Başlangıç
   { slug: "", title: "Giriş", description: "Musab UI nedir, nasıl çalışır ve neden bu şekilde tasarlandı.", category: "Başlangıç", load: () => import("./docs/pages/intro") },
-  { slug: "kurulum", title: "Kurulum", description: "Vite ve Tailwind v4 ile projeni hazırla, tokenları ve ilk component'i kopyala.", category: "Başlangıç", load: () => import("./docs/pages/install") },
+  { slug: "kurulum", title: "Kurulum", description: "npm, Tailwind v4 ya da shadcn CLI ile kur. Üç yoldan birini seç.", category: "Başlangıç", load: () => import("./docs/pages/install") },
   { slug: "tema", title: "Tema", description: "Açık ve koyu tema, token'ları özelleştirme ve primary rengi tek yerden değiştirme.", category: "Başlangıç", load: () => import("./docs/pages/theming") },
-  { slug: "react-native", title: "React Native", description: "Tokenlar düz TypeScript. Aynı dosyalar mobilde de kullanılacak.", category: "Başlangıç", status: "beta", load: () => import("./docs/pages/react-native") },
+  { slug: "react-native", title: "React Native", description: "Tokenlar düz TypeScript. @musabustun/tokens ile mobilde de kullan.", category: "Başlangıç", status: "beta", load: () => import("./docs/pages/react-native") },
 
   // Temeller
   { slug: "temeller/renkler", title: "Renkler", description: "Primitive ölçekler ve tema başına semantic renk tokenları.", category: "Temeller", load: () => import("./docs/pages/foundations/colors") },

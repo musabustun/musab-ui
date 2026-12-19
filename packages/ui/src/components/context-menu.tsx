@@ -3,7 +3,6 @@
 import type { ComponentProps } from "react"
 import * as MenuPrimitive from "@radix-ui/react-context-menu"
 import { cn } from "../lib/cn"
-import { OverlayMotionStyles } from "./_overlay-motion"
 import {
   MenuCheckIcon,
   MenuChevronIcon,
@@ -27,16 +26,13 @@ export function ContextMenuContent({
   ...props
 }: ComponentProps<typeof MenuPrimitive.Content>) {
   return (
-    <>
-      <OverlayMotionStyles />
-      <MenuPrimitive.Portal>
+          <MenuPrimitive.Portal>
       <MenuPrimitive.Content
         data-slot="context-menu-content"
         className={cn(menuContentClass, className)}
         {...props}
       />
     </MenuPrimitive.Portal>
-    </>
   )
 }
 
@@ -148,18 +144,20 @@ export function ContextMenuSubTrigger({
 
 export function ContextMenuSubContent({
   className,
+  sideOffset = 10,
+  alignOffset = -7,
   ...props
 }: ComponentProps<typeof MenuPrimitive.SubContent>) {
   return (
-    <>
-      <OverlayMotionStyles />
-      <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal>
       <MenuPrimitive.SubContent
         data-slot="context-menu-sub-content"
-        className={cn(menuContentClass, className)}
+        sideOffset={sideOffset}
+        alignOffset={alignOffset}
+        // Nested panels sit above their parent menu so a flipped submenu is never covered.
+        className={cn(menuContentClass, "z-[60]", className)}
         {...props}
       />
     </MenuPrimitive.Portal>
-    </>
   )
 }

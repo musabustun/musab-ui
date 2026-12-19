@@ -12,12 +12,6 @@ export const SelectValue = SelectPrimitive.Value
 const FADE_SCALE_IN = "data-[state=open]:animate-[ds-select-in_180ms_ease-out]"
 const FADE_SCALE_OUT = "data-[state=closed]:animate-[ds-select-out_150ms_ease-out]"
 
-// Keyframes live next to the component so it stays dependency-free.
-const KEYFRAMES = `
-@keyframes ds-select-in { from { opacity: 0; transform: scale(0.96) } to { opacity: 1; transform: scale(1) } }
-@keyframes ds-select-out { from { opacity: 1; transform: scale(1) } to { opacity: 0; transform: scale(0.96) } }
-@media (prefers-reduced-motion: reduce) { [data-slot="select-content"] { animation: none !important } }
-`
 
 const triggerVariants = cva(
   "flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-transparent bg-surface-2 font-sans text-foreground transition duration-150 ease-out select-none hover:bg-surface-3 focus-visible:border-primary focus-visible:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft data-[state=open]:border-primary data-[placeholder]:text-muted aria-invalid:border-danger disabled:pointer-events-none disabled:opacity-50 [&>span]:truncate",
@@ -76,9 +70,7 @@ export function SelectContent({
   ...props
 }: ComponentProps<typeof SelectPrimitive.Content>) {
   return (
-    <>
-      <style>{KEYFRAMES}</style>
-      <SelectPrimitive.Portal>
+          <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         data-slot="select-content"
         position={position}
@@ -94,7 +86,6 @@ export function SelectContent({
         <SelectPrimitive.Viewport className="p-1">{children}</SelectPrimitive.Viewport>
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
-    </>
   )
 }
 

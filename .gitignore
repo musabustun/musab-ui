@@ -10,3 +10,4 @@ storybook-static
 *.log
 logs
 .claude/
+apps/docs/public/r/

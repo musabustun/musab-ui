@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
 import { cn } from "../lib/cn"
-import { OVERLAY_CLASS, OverlayMotionStyles } from "./_overlay-motion"
+import { OVERLAY_CLASS } from "./_overlay-motion"
 
 export const Popover = PopoverPrimitive.Root
 export const PopoverTrigger = PopoverPrimitive.Trigger
@@ -17,9 +17,7 @@ export function PopoverContent({
   ...props
 }: ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
-    <>
-      <OverlayMotionStyles />
-      <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         data-slot="popover-content"
         align={align}
@@ -32,6 +30,5 @@ export function PopoverContent({
         {...props}
       />
     </PopoverPrimitive.Portal>
-    </>
   )
 }

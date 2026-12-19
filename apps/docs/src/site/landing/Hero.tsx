@@ -26,7 +26,7 @@ export function Hero() {
           <Button asChild size="lg" variant="outline"><Link to="/components">Component'leri gör</Link></Button>
         </div>
         <div className="mt-10 w-full max-w-lg text-left">
-          <CodeBlock lang="bash" code="npm i @radix-ui/react-slot class-variance-authority clsx tailwind-merge" />
+          <CodeBlock lang="bash" code="npm i @musabustun/ui" />
         </div>
       </div>
     </section>

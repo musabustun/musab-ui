@@ -6,3 +6,66 @@
   from { height: var(--radix-accordion-content-height); }
   to { height: 0; }
 }
+
+/* ---------------------------------------------------------------------------
+ * Overlay motion. Lives in global CSS (never inside a portal) so exit
+ * animations always find their keyframes and Radix can unmount on animationend.
+ * Uses the independent `scale` / `translate` properties where elements are
+ * also positioned with Tailwind's `translate` utilities, so they compose.
+ * ------------------------------------------------------------------------- */
+
+/* Dialog */
+@keyframes ds-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes ds-fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes ds-pop-in { from { opacity: 0; scale: 0.96 } to { opacity: 1; scale: 1 } }
+@keyframes ds-pop-out { from { opacity: 1; scale: 1 } to { opacity: 0; scale: 0.96 } }
+
+/* Select */
+@keyframes ds-select-in { from { opacity: 0; scale: 0.96 } to { opacity: 1; scale: 1 } }
+@keyframes ds-select-out { from { opacity: 1; scale: 1 } to { opacity: 0; scale: 0.96 } }
+
+/* Floating panels: popover, dropdown, context menu, hover card, tooltip */
+@keyframes ds-ov-in { from { opacity: 0; translate: var(--ds-ov-x, 0) var(--ds-ov-y, 0); scale: 0.96 } to { opacity: 1; translate: 0 0; scale: 1 } }
+@keyframes ds-ov-out { from { opacity: 1; scale: 1 } to { opacity: 0; scale: 0.96 } }
+.ds-overlay { transform-origin: var(--radix-popper-transform-origin); }
+.ds-overlay[data-state="open"], .ds-overlay[data-state="delayed-open"], .ds-overlay[data-state="instant-open"] { animation: ds-ov-in 150ms ease-out }
+.ds-overlay[data-state="closed"] { animation: ds-ov-out 100ms ease-out forwards }
+.ds-overlay[data-side="top"] { --ds-ov-y: 6px }
+.ds-overlay[data-side="bottom"] { --ds-ov-y: -6px }
+.ds-overlay[data-side="left"] { --ds-ov-x: 6px }
+.ds-overlay[data-side="right"] { --ds-ov-x: -6px }
+
+/* Drawer / sheet */
+@keyframes ds-sheet-in-right { from { translate: 100% 0 } to { translate: 0 0 } }
+@keyframes ds-sheet-out-right { from { translate: 0 0 } to { translate: 100% 0 } }
+@keyframes ds-sheet-in-left { from { translate: -100% 0 } to { translate: 0 0 } }
+@keyframes ds-sheet-out-left { from { translate: 0 0 } to { translate: -100% 0 } }
+@keyframes ds-sheet-in-top { from { translate: 0 -100% } to { translate: 0 0 } }
+@keyframes ds-sheet-out-top { from { translate: 0 0 } to { translate: 0 -100% } }
+@keyframes ds-sheet-in-bottom { from { translate: 0 100% } to { translate: 0 0 } }
+@keyframes ds-sheet-out-bottom { from { translate: 0 0 } to { translate: 0 100% } }
+.ds-sheet-overlay[data-state="open"] { animation: ds-fade-in 250ms ease-out }
+.ds-sheet-overlay[data-state="closed"] { animation: ds-fade-out 200ms ease-out forwards }
+.ds-sheet[data-side="right"][data-state="open"] { animation: ds-sheet-in-right 250ms ease-out }
+.ds-sheet[data-side="right"][data-state="closed"] { animation: ds-sheet-out-right 200ms ease-out forwards }
+.ds-sheet[data-side="left"][data-state="open"] { animation: ds-sheet-in-left 250ms ease-out }
+.ds-sheet[data-side="left"][data-state="closed"] { animation: ds-sheet-out-left 200ms ease-out forwards }
+.ds-sheet[data-side="top"][data-state="open"] { animation: ds-sheet-in-top 250ms ease-out }
+.ds-sheet[data-side="top"][data-state="closed"] { animation: ds-sheet-out-top 200ms ease-out forwards }
+.ds-sheet[data-side="bottom"][data-state="open"] { animation: ds-sheet-in-bottom 250ms ease-out }
+.ds-sheet[data-side="bottom"][data-state="closed"] { animation: ds-sheet-out-bottom 200ms ease-out forwards }
+
+/* Toast */
+@keyframes ds-toast-in { from { opacity: 0; translate: calc(100% + 1rem) 0 } to { opacity: 1; translate: 0 0 } }
+@keyframes ds-toast-out { from { opacity: 1; scale: 1 } to { opacity: 0; scale: 0.95 } }
+@keyframes ds-toast-swipe-out { from { translate: var(--radix-toast-swipe-end-x) 0 } to { translate: calc(100% + 1rem) 0 } }
+.ds-toast[data-state="open"] { animation: ds-toast-in 250ms ease-out }
+.ds-toast[data-state="closed"] { animation: ds-toast-out 100ms ease-out forwards }
+.ds-toast[data-swipe="move"] { translate: var(--radix-toast-swipe-move-x) 0; transition: none }
+.ds-toast[data-swipe="cancel"] { translate: 0 0; transition: translate 200ms ease-out }
+.ds-toast[data-swipe="end"] { animation: ds-toast-swipe-out 100ms ease-out forwards }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-overlay, .ds-sheet, .ds-sheet-overlay, .ds-toast,
+  [data-slot="dialog-overlay"], [data-slot="dialog-content"], [data-slot="select-content"] { animation: none !important }
+}

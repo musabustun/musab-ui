@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react"
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
 import { cn } from "../lib/cn"
-import { OVERLAY_CLASS, OverlayMotionStyles } from "./_overlay-motion"
+import { OVERLAY_CLASS } from "./_overlay-motion"
 
 export const HoverCard = HoverCardPrimitive.Root
 export const HoverCardTrigger = HoverCardPrimitive.Trigger
@@ -15,9 +15,7 @@ export function HoverCardContent({
   ...props
 }: ComponentProps<typeof HoverCardPrimitive.Content>) {
   return (
-    <>
-      <OverlayMotionStyles />
-      <HoverCardPrimitive.Portal>
+          <HoverCardPrimitive.Portal>
       <HoverCardPrimitive.Content
         data-slot="hover-card-content"
         align={align}
@@ -30,6 +28,5 @@ export function HoverCardContent({
         {...props}
       />
     </HoverCardPrimitive.Portal>
-    </>
   )
 }

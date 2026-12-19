@@ -3,7 +3,6 @@
 import { useEffect, useState, type ReactNode } from "react"
 import * as ToastPrimitive from "@radix-ui/react-toast"
 import { cn } from "../lib/cn"
-import { OverlayMotionStyles } from "./_overlay-motion"
 
 export type ToastVariant = "default" | "success" | "warning" | "danger"
 
@@ -133,7 +132,6 @@ export function Toaster() {
   const list = useToastItems()
   return (
     <ToastPrimitive.Provider swipeDirection="right">
-      <OverlayMotionStyles />
       {list.map((item) => (
         <ToastCard key={item.id} item={item} />
       ))}

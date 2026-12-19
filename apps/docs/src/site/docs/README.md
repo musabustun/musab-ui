@@ -5,6 +5,9 @@ is derived from one list: `src/site/registry.ts`.
 
 ## 1. Add a component page
 
+0. **Source** — the component itself lives in `packages/ui/src/components/<slug>.tsx` (the docs alias `@/components/ui/*`
+   points there). Add it to `packages/ui/src/index.ts` too. The shadcn registry item (`/r/<slug>.json`) and the
+   npm entry point (`@musabustun/ui/<slug>`) are generated from that file; no extra step.
 1. **Demos** — one tiny file per example in `src/site/demos/<component>/<demo>.tsx`.
    Each file has a `default` export and imports from `@/components/ui/<file>` (never the barrel).
    Keep demo files self-contained: they are shown verbatim in the "Kod" tab.
@@ -33,6 +36,8 @@ is derived from one list: `src/site/registry.ts`.
      )
    }
    ```
+   `ComponentDoc` renders the "Kurulum" tabs (npm | CLI | Manuel) and rewrites `@/components/ui/<slug>` imports in
+   `usage` to `@musabustun/ui/<slug>`, so write `usage` with the `@/components/ui/...` path.
    Read the real component file for props and variants. Never invent props.
 3. **Registry** — add one entry to `registry` in `src/site/registry.ts`:
 
@@ -49,9 +54,14 @@ is derived from one list: `src/site/registry.ts`.
 
 Create `src/site/docs/pages/<name>.tsx` with a default export, using `DocHeader`, `H2`, `H3`, `P`, `Ul`, `CodeBlock`,
 `Callout`, `Steps`, etc. from `../kit`. Register it with category `Başlangıç` or `Temeller`.
-For foundation pages, import values from `@/tokens` instead of copying them.
+For foundation pages, import values from `@/tokens` (alias for `packages/tokens/src`) instead of copying them.
 
-## 3. Sitemap
+## 3. Registry
+
+`npm run registry -w apps/docs` (also run by `dev` and `build`) writes `public/r/*.json` from `packages/ui/src`.
+The output is git-ignored. See `scripts/build-registry.mjs`.
+
+## 4. Sitemap
 
 Add the new URL to `public/sitemap.xml`.
 
