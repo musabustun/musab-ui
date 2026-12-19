@@ -47,6 +47,9 @@ and confirm with a screenshot. Don't trust rAF-based timing loops there.
 - tsdown/Rolldown strips `"use client"`; `packages/ui/tsdown.config.ts` re-adds it as a banner to chunks containing
   interactive modules. Keep `"use client"` at the top of interactive component sources.
 - TypeScript is 7.x: `baseUrl` is rejected — use `paths` only.
+- Never `npm i @musabustun/ui` (or tokens) at the repo root: it adds the published package as a root dependency.
+  Workspaces link the local source anyway, but once the version moves past the saved range npm would install the
+  registry copy instead. Test the published package in a separate folder.
 - npm 11 warns that esbuild / @parcel/watcher install scripts aren't in `allowScripts`; builds still work.
 
 ## Docs site & Storybook

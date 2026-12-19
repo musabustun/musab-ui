@@ -13,8 +13,5 @@
     "storybook": "npm run build -w @musabustun/tokens && npm run storybook -w apps/docs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "pack:check": "npm pack --dry-run -w @musabustun/tokens -w @musabustun/ui"
-  },
-  "dependencies": {
-    "@musabustun/ui": "^0.1.1"
   }
 }
