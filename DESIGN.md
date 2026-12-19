@@ -1,6 +1,7 @@
 # Design Language Brief
 
 Personal component library. Web (React) first, React Native later.
+Repo map, workflows and rules for agents: see `AGENTS.md`.
 
 ## Positioning
 - **Structure like shadcn/ui**: code is owned (copied into the repo, not an npm black box),
@@ -13,13 +14,13 @@ Personal component library. Web (React) first, React Native later.
 |---------|----------|
 | Radius  | HeroUI-level soft: Button/Input **12px**, Card **20px**, Modal/Dialog **24px**, Badge/Chip full pill, small items (checkbox) 6px |
 | Color   | **Vibrant blue** primary (around `#006FEE`), neutral cool grays, semantic success/warning/danger |
-| Font    | **Geist** (+ Geist Mono for code) via Google Fonts, weights 400/500/600/700 |
+| Font    | **Geist** (+ Geist Mono for code), weights 400/500/600/700 (Google Fonts in the npm package, `@fontsource-variable/*` in the registry theme) |
 | Depth   | **Soft shadow + hairline border**: cards float on a soft, low-opacity, wide-blur shadow plus a very subtle 1px border |
 | Themes  | Light and dark from day one |
 
 ## Architecture rules
-1. **Tokens are platform-agnostic TypeScript** (`src/tokens/`): plain objects, no DOM,
-   no CSS. React Native will import the same files later.
+1. **Tokens are platform-agnostic TypeScript** (`packages/tokens/src/`, published as `@musabustun/tokens`):
+   plain objects, no DOM, no CSS. React Native imports the same package.
 2. Two token layers: **primitives** (`blue.500`, `gray.100`) and **semantic**
    (`color.bg.surface`, `color.action.primary`, `color.text.muted`). Components use
    semantic tokens only.
@@ -30,6 +31,8 @@ Personal component library. Web (React) first, React Native later.
    keyboard support (Radix handles this), WCAG AA contrast for text.
 6. Motion: short and soft. `150ms` for hover/press, `200–250ms` for overlays,
    ease-out curve; press state scales to ~0.97. Respect `prefers-reduced-motion`.
+   All keyframes live in `packages/ui/src/styles/motion.css`; animate `opacity`/`scale`/`translate`,
+   never `transform`, and never put `<style>` tags in components (see `docs/GOTCHAS.md`).
 
 ## Stack
 Vite + React + TypeScript, Tailwind CSS v4, Radix UI primitives,
@@ -47,7 +50,7 @@ class-variance-authority, clsx + tailwind-merge.
 - Sizes: Button/Input sm 32px, md 40px, lg 48px. disabled opacity .5.
 
 ## Styling contract (tokens ⇄ components) — BOTH sides must follow exactly
-CSS variables are `--ds-<name>`; `src/styles/theme.css` maps them with Tailwind v4 `@theme inline`
+CSS variables are `--ds-<name>`; `packages/ui/src/styles/theme.css` maps them with Tailwind v4 `@theme inline`
 so these utilities exist. Components use ONLY these utilities (plus standard spacing/layout utilities).
 
 Colors (`bg-*`, `text-*`, `border-*`, `ring-*`):
@@ -67,13 +70,15 @@ Motion: `duration-150` hover/press, `duration-200` overlays, `ease-out`.
 Theme switch: `data-theme="dark"` on `<html>`.
 
 ## Definition of done (every component, every phase)
-1. `src/components/ui/<name>.tsx` — follows the styling contract.
-2. `src/stories/<name>.stories.tsx` — Storybook story (CSF3): default + every variant/size/state; uses `tags: ["autodocs"]`.
-3. `src/site/docs/components/<name>.tsx` — docs page registered in `src/site/registry.ts`
+See the full checklist in `AGENTS.md` ("Adding a component — definition of done"). In short:
+1. `packages/ui/src/components/<name>.tsx` — follows the styling contract, exported from `packages/ui/src/index.ts`.
+2. `apps/docs/src/stories/<name>.stories.tsx` — Storybook story (CSF3): default + every variant/size/state.
+3. `apps/docs/src/site/docs/components/<name>.tsx` + demos + registry entry + thumbnail
    (title, one-line description, category, live demos, usage code snippet, props table).
 4. Turkish UI copy in demos is fine; code, prop names and comments in English.
+Registry JSON, npm entry, sitemap and SEO pages are generated at build.
 
 ## Site
-Public docs at **ui.musabustun.dev** (Vite SPA in `web/`, routes via react-router).
+Public docs at **ui.musabustun.dev** (Vite SPA in `apps/docs/`, routes via react-router, deployed by Vercel on push to `main`).
 Storybook static build is served under `/storybook/`.
 Voice of the site: calm, confident, short sentences. Same tokens as the library — the site is the first consumer.

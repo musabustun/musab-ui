@@ -23,7 +23,7 @@ is derived from one list: `src/site/registry.ts`.
      return (
        <ComponentDoc
          slug="foo"                       // registry slug: title/description come from the registry
-         storyId="foo--docs"              // Storybook story id
+         storyId="formlar-foo--docs"      // Storybook id = "<category>-<name>--docs"; copy it from dist/storybook/index.json
          hero={<ComponentPreview code={basicSrc}><Basic /></ComponentPreview>}
          dependencies={["@radix-ui/react-foo", "clsx", "tailwind-merge"]}
          source={source}
@@ -48,7 +48,9 @@ is derived from one list: `src/site/registry.ts`.
    Categories: Başlangıç, Temeller (live under `/docs`), Formlar, Katmanlar, Gösterim, Navigasyon,
    Geri bildirim, Veri, AI & Sohbet, Grafikler, Ses, Şablonlar (live under `/components/<slug>`).
    Empty categories are hidden automatically.
-4. **Thumbnail** (optional) — add a tiny static preview to `src/site/docs/pages/thumbnails.tsx`, keyed by slug.
+4. **Thumbnail** — add a tiny static, non-interactive preview keyed by slug to the group fragment in
+   `src/site/docs/thumbnails/<group>.tsx` (merged in `src/site/docs/pages/thumbnails.tsx`). New groups also get
+   their own registry fragment in `src/site/registry-entries/<group>.ts` so parallel agents never edit the same file.
 
 ## 2. Add a prose page (docs / foundations)
 

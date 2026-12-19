@@ -60,6 +60,9 @@ npm run build        # tokens, ui, docs, storybook, registry
 
 ## Contributing
 
+Start with [`AGENTS.md`](AGENTS.md) (repo map, workflows, rules) and [`DESIGN.md`](DESIGN.md).
+Release steps: [`docs/RELEASING.md`](docs/RELEASING.md) · Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md) · Lessons learned: [`docs/GOTCHAS.md`](docs/GOTCHAS.md).
+
 A component is three things: the source in `packages/ui/src/components/`, a Storybook story, and a docs page with demos. `DESIGN.md` describes the design rules and `apps/docs/src/site/docs/README.md` the page checklist. The npm entry point and the shadcn registry item are generated from the source.
 
 ## License
