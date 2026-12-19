@@ -63,7 +63,7 @@ The output is git-ignored. See `scripts/build-registry.mjs`.
 
 ## 4. Sitemap
 
-Add the new URL to `public/sitemap.xml`.
+The sitemap, per-route HTML and llms files are generated at build (`scripts/prerender-meta.mjs`), so no manual step is needed.
 
 ## Building blocks (`src/site/docs/kit`)
 

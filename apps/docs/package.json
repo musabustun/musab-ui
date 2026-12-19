@@ -12,9 +12,10 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build -o dist/storybook",
-    "build:all": "node scripts/build-registry.mjs && vite build && storybook build -o dist/storybook",
+    "build:all": "node scripts/build-registry.mjs && vite build && node scripts/og.mjs && node scripts/prerender-meta.mjs && storybook build -o dist/storybook",
     "typecheck": "tsc -b",
-    "registry": "node scripts/build-registry.mjs"
+    "registry": "node scripts/build-registry.mjs",
+    "seo": "node scripts/og.mjs && node scripts/prerender-meta.mjs"
   },
   "dependencies": {
     "@musabustun/tokens": "*",
@@ -27,6 +28,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/addon-themes": "^11.0.7",
@@ -35,6 +37,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "geist": "^1.10.0",
     "oxlint": "^1.97.0",
     "storybook": "^11.0.7",
     "typescript": "~7.0.2",

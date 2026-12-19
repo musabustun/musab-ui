@@ -1,0 +1,15 @@
+{
+  "name": "Musab UI",
+  "short_name": "Musab UI",
+  "description": "Yumuşak, net, sade React component'leri",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#006FEE",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/og.png", "sizes": "1200x630", "type": "image/png", "purpose": "any" }
+  ]
+}
