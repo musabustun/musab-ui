@@ -1,0 +1,12 @@
+node_modules
+dist
+packages/*/dist
+apps/docs/dist
+storybook-static
+*.tsbuildinfo
+.env*
+.vercel
+.DS_Store
+*.log
+logs
+.claude/

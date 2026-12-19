@@ -1,0 +1,6 @@
+@import "../../../../packages/ui/src/styles/fonts.css";
+@import "tailwindcss";
+@import "../../../../packages/ui/src/styles/theme.css";
+
+/* Tailwind must also scan the library source for utility classes. */
+@source "../../../../packages/ui/src";

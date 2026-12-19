@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Musab UI — Yumuşak, net, sade React component'leri</title>
+    <meta name="description" content="Sahiplendiğin kodla gelen, Radix üzerine kurulu, yumuşak ve erişilebilir React component kütüphanesi. Açık ve koyu tema, Tailwind v4, Web + React Native tokenları." />
+    <link rel="canonical" href="https://ui.musabustun.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Musab UI" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Musab UI — Yumuşak, net, sade React component'leri" />
+    <meta property="og:description" content="Sahiplendiğin kodla gelen, Radix üzerine kurulu, yumuşak ve erişilebilir React component kütüphanesi." />
+    <meta property="og:url" content="https://ui.musabustun.dev/" />
+    <meta property="og:image" content="https://ui.musabustun.dev/og.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Musab UI — Yumuşak, net, sade React component'leri" />
+    <meta name="twitter:description" content="Sahiplendiğin kodla gelen, Radix üzerine kurulu, yumuşak ve erişilebilir React component kütüphanesi." />
+    <meta name="twitter:image" content="https://ui.musabustun.dev/og.svg" />
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem("musab-ui-theme") || "system";
+          var dark = p === "dark" || (p === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

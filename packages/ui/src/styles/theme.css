@@ -1,0 +1,65 @@
+@import "@musabustun/tokens/tokens.css";
+@import "./motion.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --color-background: var(--ds-background);
+  --color-foreground: var(--ds-foreground);
+  --color-surface: var(--ds-surface);
+  --color-surface-2: var(--ds-surface-2);
+  --color-surface-3: var(--ds-surface-3);
+  --color-muted: var(--ds-muted);
+  --color-border: var(--ds-border);
+  --color-border-strong: var(--ds-border-strong);
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-primary-foreground: var(--ds-primary-foreground);
+  --color-primary-soft: var(--ds-primary-soft);
+  --color-primary-soft-foreground: var(--ds-primary-soft-foreground);
+  --color-danger: var(--ds-danger);
+  --color-danger-hover: var(--ds-danger-hover);
+  --color-danger-foreground: var(--ds-danger-foreground);
+  --color-danger-soft: var(--ds-danger-soft);
+  --color-danger-soft-foreground: var(--ds-danger-soft-foreground);
+  --color-success: var(--ds-success);
+  --color-success-foreground: var(--ds-success-foreground);
+  --color-success-soft: var(--ds-success-soft);
+  --color-success-soft-foreground: var(--ds-success-soft-foreground);
+  --color-warning: var(--ds-warning);
+  --color-warning-foreground: var(--ds-warning-foreground);
+  --color-warning-soft: var(--ds-warning-soft);
+  --color-warning-soft-foreground: var(--ds-warning-soft-foreground);
+  --color-focus: var(--ds-focus);
+  --color-overlay: var(--ds-overlay);
+  --color-thumb: var(--ds-thumb);
+
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

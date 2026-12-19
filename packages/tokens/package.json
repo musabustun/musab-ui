@@ -1,0 +1,45 @@
+{
+  "name": "@musabustun/tokens",
+  "version": "0.1.0",
+  "description": "Platform-agnostic design tokens (TypeScript + CSS variables) for the Musab UI library.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ui.musabustun.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/musabustun/musab-ui.git",
+    "directory": "packages/tokens"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/build-css.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsdown": "^0.23.0",
+    "typescript": "~7.0.2"
+  },
+  "bugs": "https://github.com/musabustun/musab-ui/issues"
+}

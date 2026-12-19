@@ -1,0 +1,46 @@
+/* Site-only CSS. Plain CSS on purpose: only what utilities cannot express. */
+
+html {
+  scroll-padding-top: 5.5rem;
+  scrollbar-gutter: stable;
+}
+
+/* Shiki dual themes: tokens carry --shiki-light / --shiki-dark. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark);
+}
+.shiki {
+  margin: 0;
+  background: transparent !important;
+}
+.shiki code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Preview panel backdrop: subtle dot grid that follows the theme. */
+.preview-dots {
+  background-image: radial-gradient(var(--ds-border-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: -9px -9px;
+}
+
+/* One restrained accent glow behind the hero. */
+.hero-glow {
+  background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--ds-primary) 14%, transparent), transparent 70%);
+}
+
+/* Live-preview motion demo */
+@keyframes site-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--site-slide-distance, 160px)); }
+}
+
+h1, h2, h3 { text-wrap: balance; }
